@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Práctica Calificada de Construcción de Software</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #b21f1f;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .team-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .member {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            color: #1a2a6c;
+        }
+        
+        .card-content {
+            margin-bottom: 20px;
+        }
+        
+        .card-content ul {
+            list-style-type: none;
+            padding-left: 10px;
+        }
+        
+        .card-content li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .card-content li:before {
+            content: "•";
+            color: #fdbb2d;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .feature {
+            background: #e9ecef;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #495057;
+        }
+        
+        .planet-card .card-icon {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+        }
+        
+        .car-card .card-icon {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .bank-card .card-icon {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+        
+        .menu-card .card-icon {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+        
+        .conclusions {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            margin-top: 30px;
+        }
+        
+        .conclusions h2 {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .conclusion-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .conclusion-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #fdbb2d;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        .animated-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            z-index: -1;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Práctica Calificada de Construcción de Software</h1>
+            <p class="subtitle">Consolidado 1 - Programación Orientada a Objetos en Python</p>
+            <p>Docente: Ing. Hugo Espetia Huamanga</p>
+            
+            <div class="team-info">
+                <div class="member">Mamani Crayacillea Emerson</div>
+                <div class="member">Cordova Sucapuca Jodi</div>
+                <div class="member">Lope Pari Juan Carlos</div>
+                <div class="member">Espinoza Nieto Oscar Alithoon</div>
+                <div class="member">Barrios Morales Bruce Saul</div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="card planet-card">
+                <div class="animated-bg"></div>
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h2 class="card-title">Clase Planeta</h2>
+                </div>
+                <div class="card-content">
+                    <p>Modela las características y comportamiento de los planetas del sistema solar.</p>
+                    <ul>
+                        <li>Atributos: nombre, cantidad de satélites, masa, volumen, diámetro, distancia media al sol</li>
+                        <li>Métodos: imprimir(), densidad(), es_exterior()</li>
+                        <li>Utiliza la clase auxiliar TipoPlaneta para categorizar los planetas</li>
+                    </ul>
+                    <div class="features">
+                        <div class="feature">POO</div>
+                        <div class="feature">@dataclass</div>
+                        <div class="feature">Cálculos científicos</div>
+                        <div class="feature">Interfaz de consola</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card car-card">
+                <div class="animated-bg"></div>
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h2 class="card-title">Clase Automóvil</h2>
+                </div>
+                <div class="card-content">
+                    <p>Representa los principales atributos y operaciones de un vehículo.</p>
+                    <ul>
+                        <li>Atributos: marca, modelo, motor, combustible, tipo, puertas, asientos, velocidad</li>
+                        <li>Métodos: get/set velocidad, tiempo_estimado_llegada(), imprimir()</li>
+                        <li>Clases auxiliares: Combustible, TipoAutomovil, Color</li>
+                    </ul>
+                    <div class="features">
+                        <div class="feature">Encapsulamiento</div>
+                        <div class="feature">Métodos de acceso</div>
+                        <div class="feature">Cálculos de tiempo</div>
+                        <div class="feature">Validación de datos</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card bank-card">
+                <div class="animated-bg"></div>
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <h2 class="card-title">Clase Cuenta Bancaria</h2>
+                </div>
+                <div class="card-content">
+                    <p>Simula operaciones bancarias mediante herencia de clases.</p>
+                    <ul>
+                        <li>Implementa herencia para extender funcionalidad</li>
+                        <li>Operaciones: depositar, retirar, calcular intereses</li>
+                        <li>Tipos de cuenta: Cuenta base, Cuenta corriente, Cuenta de ahorros</li>
+                    </ul>
+                    <div class="features">
+                        <div class="feature">Herencia</div>
+                        <div class="feature">Polimorfismo</div>
+                        <div class="feature">Gestión de transacciones</div>
+                        <div class="feature">Cálculo de intereses</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card menu-card">
+                <div class="animated-bg"></div>
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-bars"></i>
+                    </div>
+                    <h2 class="card-title">Menú Principal</h2>
+                </div>
+                <div class="card-content">
+                    <p>Integra los tres ejercicios en un sistema interactivo.</p>
+                    <ul>
+                        <li>Archivo main.py como punto de entrada único</li>
+                        <li>Menú de navegación por consola</li>
+                        <li>Ejecución independiente de cada módulo</li>
+                        <li>Validación de entrada del usuario</li>
+                    </ul>
+                    <div class="features">
+                        <div class="feature">Integración</div>
+                        <div class="feature">Navegación</div>
+                        <div class="feature">Control de flujo</div>
+                        <div class="feature">Manejo de errores</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="conclusions">
+            <h2>Conclusiones</h2>
+            <div class="conclusion-points">
+                <div class="conclusion-item">
+                    <h3>Aplicación Práctica</h3>
+                    <p>Se aplicaron los conceptos teóricos de POO para modelar entidades del mundo real en Python.</p>
+                </div>
+                <div class="conclusion-item">
+                    <h3>Diseño de Clases</h3>
+                    <p>Se aprendió a diseñar clases con atributos y métodos, implementando herencia para reutilizar código.</p>
+                </div>
+                <div class="conclusion-item">
+                    <h3>Trabajo Colaborativo</h3>
+                    <p>La experiencia mejoró habilidades en planificación, codificación y trabajo en equipo.</p>
+                </div>
+                <div class="conclusion-item">
+                    <h3>Python como Herramienta</h3>
+                    <p>Python demostró ser versátil y accesible para aplicar principios de POO y crear software estructurado.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Universidad Continental Sede Cusco - Ingenierías</p>
+            <p>Práctica Calificada de Construcción de Software - Consolidado 1</p>
+            <a href="https://github.com/Rutihsoc23/practicaConsolidado1POO">Repositorio de GitHub</a>
+        </footer>
+    </div>
+
+    <script>
+        // Efecto de animación sutil para las tarjetas
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach((card, index) => {
+                // Añadir un pequeño retraso para crear un efecto escalonado
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Efecto de paralaje para el fondo animado
+            document.addEventListener('mousemove', function(e) {
+                const cards = document.querySelectorAll('.card');
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                cards.forEach(card => {
+                    const bg = card.querySelector('.animated-bg');
+                    if (bg) {
+                        bg.style.transform = `translate(${x * 10}px, ${y * 10}px)`;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
